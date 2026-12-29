@@ -8,13 +8,17 @@
     "agent": "dist/entrypoint/cli.js"
   },
   "scripts": {
-    "dev": "tsx src/entrypoint/cli.ts",
+    "dev": "tsx --env-file-if-exists=.env src/entrypoint/cli.ts",
+    "demo": "tsx --env-file-if-exists=.env src/scripts/stream-demo.ts",
     "build": "tsc",
-    "start": "node dist/entrypoint/cli.js"
+    "start": "node --env-file-if-exists=.env dist/entrypoint/cli.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }
